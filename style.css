@@ -1,0 +1,355 @@
+:root {
+    --primary-dark: #0b0b0b;        /* أسود أساسي */
+    --secondary-dark: #1a1a1a;      /* رمادي داكن */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f5f5f7;           /* أبيض */
+    --text-dim: #a1a1a6;            /* رمادي فاتح */
+    --hover-glow: rgba(200,200,200,0.2);
+    --shadow-glass: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--primary-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* اللوجو الجانبي */
+.side-logo {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: clamp(40px, 6vw, 70px);
+    transition: transform 0.4s ease, filter 0.4s ease;
+    z-index: 2000;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+}
+.side-logo:hover {
+    transform: scale(1.15) rotate(-3deg);
+    filter: drop-shadow(0 0 20px var(--hover-glow));
+}
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at center, #0a0a0a 0%, var(--secondary-dark) 100%);
+    padding: 20px;
+}
+
+/* Logo الرئيسي */
+.logo {
+    font-size: clamp(2.5rem, 9vw, 5rem);
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    margin-bottom: 10px;
+    animation: floatLogo 3s ease-in-out infinite;
+}
+
+/* Slogan */
+.slogan {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 200;
+    color: var(--text-dim);
+    margin-bottom: 50px;
+    text-shadow: 0 0 5px #000;
+}
+
+/* زر البداية */
+.main-btn {
+    padding: 15px 40px;
+    border: 1px solid #fff;
+    border-radius: 10px;
+    color: #fff;
+    background: transparent;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.3s all ease;
+}
+.main-btn:hover {
+    background: #fff;
+    color: var(--primary-dark);
+    box-shadow: 0 0 20px var(--hover-glow);
+    transform: scale(1.05);
+}
+
+/* شاشة الانتقال */
+#transition-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.95);
+    color: #fff;
+    text-shadow: 0 0 15px var(--hover-glow);
+}
+
+/* صفحة الاختيار */
+#selection-page,
+#seat-page {
+    display: none;
+    padding: 80px 20px;
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+}
+
+/* Grid الاختيارات */
+.grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+}
+
+/* كارت الاختيار */
+.box {
+    width: clamp(160px, 40vw, 220px);
+    padding: 35px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-main);
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s ease all;
+    backdrop-filter: blur(10px);
+}
+.box:hover {
+    border-color: #fff;
+    box-shadow: 0 0 25px var(--hover-glow);
+    transform: translateY(-8px) scale(1.05);
+    background: rgba(255,255,255,0.06);
+}
+
+/* صفحة المنيو */
+#menu-page {
+    display: none;
+    padding: 30px 15px 180px;
+    max-width: 750px;
+    margin: auto;
+    background-color: var(--secondary-dark);
+    border-radius: 15px;
+    animation: fadeInUp 0.8s ease;
+}
+
+/* عنوان المنيو */
+.menu-title {
+    text-align: center;
+    font-size: 1.8rem;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    color: #fff;
+    text-shadow: 0 0 10px var(--hover-glow);
+}
+
+/* أقسام المنيو */
+.category-section {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 20px 25px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-glass);
+    transition: 0.3s ease all;
+    animation: fadeInUp 0.6s ease forwards;
+}
+.category-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px var(--shadow-glass);
+}
+
+/* عنوان القسم */
+.category-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-right: 15px;
+    border-right: 4px solid #fff;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+/* كروت المشروبات */
+.menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.02);
+    margin-bottom: 12px;
+    transition: 0.3s ease all;
+}
+.menu-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,255,255,0.1);
+    border-color: #fff;
+}
+
+/* تفاصيل المشروب */
+.item-info {
+    flex: 1;
+    text-align: right;
+}
+.item-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+}
+.item-price {
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+/* أزرار التحكم في الكمية */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 12px;
+    border-radius: 12px;
+}
+.q-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid #fff;
+    color: #fff;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: 0.2s;
+}
+.q-btn:active {
+    background: #fff;
+    color: var(--primary-dark);
+    transform: scale(0.9);
+}
+.q-num {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    min-width: 25px;
+    text-align: center;
+}
+
+/* الفوتر الإجمالي */
+.order-footer {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 30px);
+    max-width: 500px;
+    background: rgba(20,20,20,0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    text-align: center;
+    z-index: 1000;
+}
+#total-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+}
+.send-btn {
+    width: 100%;
+    padding: 16px;
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+.send-btn:hover {
+    background: rgba(255,255,255,0.25);
+    transform: scale(1.02);
+}
+
+/* أنيميشن fadeIn */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Logo floating */
+@keyframes floatLogo {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .grid { flex-direction: column; align-items: center; }
+    .box { width: 90%; }
+    .menu-card { flex-direction: column; gap: 10px; }
+    .controls { margin-right: 0; }
+    .logo { font-size: 2.5rem; letter-spacing: 5px; }
+    .side-logo { width: 45px; top: 15px; left: 15px; }
+}
+.special-note {
+    margin: 20px 0;
+    text-align: right;
+}
+
+.special-note label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.special-note textarea {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    resize: vertical;
+    font-size: 1rem;
+    font-family: 'Cairo', sans-serif;
+}
+
+.special-note textarea::placeholder {
+    color: #aaa;
+}
